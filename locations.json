@@ -1,0 +1,20 @@
+{
+  "_comment": "Navigation waypoints. Edit here — no code changes needed. Reload live with nav.reload_waypoints().",
+  "_format": "coordinates: [pos_x, pos_y, orient_x, orient_y, orient_z, orient_w]",
+  "locations": {
+    "button1": { "label": "Table 1",  "coordinates": [ 1.6308843726228186, -0.5502972617115334, 0.0, 0.0, -0.636498978661,  0.771277544184  ] },
+    "button2": { "label": "Table 2",  "coordinates": [ 1.6255659500040975,  1.1075482062416808, 0.0, 0.0,  0.967953741094, -0.251128562897  ] },
+    "button3": { "label": "Table 3",  "coordinates": [-0.548576655421336,   0.5066550307176119, 0.0, 0.0, -0.413082968757,  0.910693395673  ] },
+    "button4": { "label": "Table 4",  "coordinates": [-4.04320763788,      -13.0186450679,      0.0, 0.0, -0.569909437543, -0.821707510608  ] },
+    "button5": { "label": "Table 5",  "coordinates": [-2.82886310449,       -7.08014313382,     0.0, 0.0,  0.741747628717, -0.670679100063  ] },
+    "button6": { "label": "Table 6",  "coordinates": [-2.73949504593,      -10.3345636424,      0.0, 0.0,  0.704246875672, -0.70995516623   ] },
+    "button7": { "label": "Table 7",  "coordinates": [-2.6554073559,       -13.7750087966,      0.0, 0.0,  0.719465882395, -0.694527784864  ] },
+    "button8": { "label": "Table 8",  "coordinates": [ 0.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+    "button9": { "label": "Table 9",  "coordinates": [ 0.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+    "button10":{ "label": "Table 10", "coordinates": [ 0.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+    "button11":{ "label": "Table 11", "coordinates": [ 0.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+    "button12":{ "label": "Table 12", "coordinates": [ 0.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+    "kitchen": { "label": "Kitchen",  "coordinates": [ 6.15004301071, -2.24143314362, 0.0, 0.0, -0.547828966848, 0.8365903556 ] },
+    "home":    { "label": "Home / Charging", "coordinates": [ 0.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] }
+  }
+}

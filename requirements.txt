@@ -1,0 +1,6 @@
+# Prefer: uv sync (see pyproject.toml)
+
+PyQt5>=5.15
+PyQtWebEngine>=5.15
+pydantic>=2.0
+pydantic-settings>=2.0

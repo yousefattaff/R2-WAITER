@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title></title>
+<script src="qwebchannel.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
+body{display:flex;justify-content:center;align-items:center;background:#030810}
+
+/* Fits the face bbox (unscaled layout ~260×230px incl. ears) into the viewport; updated on resize */
+:root{--face-scale:3}
+.ambient{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(120vmin,92vw);height:min(85vmin,92vh);border-radius:50%;background:radial-gradient(ellipse,rgba(30,90,220,.07) 0%,transparent 68%);pointer-events:none;animation:ambient-pulse 3.5s ease-in-out infinite}
+.ambient2{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(75vmin,60vw);height:min(55vmin,58vh);border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.025) 0%,transparent 70%);pointer-events:none;animation:ambient-pulse 2.8s ease-in-out infinite;animation-delay:.8s}
+svg.sparks{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none}
+
+.float-wrap{animation:float 4s ease-in-out infinite}
+
+.robot-face{position:relative;width:260px;height:50px;display:flex;justify-content:space-between;align-items:center;transform:scale(var(--face-scale,3));transform-origin:center center;overflow:visible}
+.robot-face::before{content:"";position:absolute;top:130%;left:2%;width:30px;height:20px;background-color:#f0e4ef;border-radius:50%;opacity:.5;box-shadow:0 0 2.5px #030810;transition:all .5s ease;z-index:1000;animation:cheek-pulse 4s ease-in-out infinite}
+.robot-face::after{content:"";position:absolute;top:130%;right:2%;width:30px;height:20px;background-color:#f0e4ef;opacity:.5;border-radius:50%;box-shadow:0 0 2.5px #030810;transition:all .5s ease;z-index:1000;animation:cheek-pulse 4s ease-in-out infinite;animation-delay:.6s}
+
+.ear{position:absolute;top:-43px;width:26px;height:34px;clip-path:polygon(50% 0%,0% 100%,100% 100%);background:#111828;transition:transform .2s ease}
+.ear::after{content:'';position:absolute;left:50%;bottom:4px;transform:translateX(-50%);width:12px;height:20px;clip-path:polygon(50% 8%,8% 92%,92% 92%);background:rgba(50,90,190,.2)}
+.ear-l{left:14px;transform-origin:bottom center}
+.ear-r{right:14px;transform-origin:bottom center}
+
+/* Cat-like ear tilt when turning / looking (pairs with look-left & look-right) */
+.robot-face.look-left .ear-l{transform:rotate(-26deg)}
+.robot-face.look-left .ear-r{transform:rotate(16deg)}
+.robot-face.look-right .ear-l{transform:rotate(-16deg)}
+.robot-face.look-right .ear-r{transform:rotate(26deg)}
+
+.robot-eye{position:relative;margin-right:12px;margin-left:12px;background-color:white;width:50px;height:60px;border-radius:45%;transition:all .5s ease;animation:eye-glow 3s ease-in-out infinite}
+.robot-eye.right-eye{margin-right:12px;margin-left:12px;background-color:white;width:50px;height:60px;border-radius:45%;transition:all .5s ease}
+.eyebrow{position:absolute;top:-15px;left:50%;transform:translateX(-50%);width:25px;height:13px;background-color:#fff;border-radius:50%;box-shadow:0 0 2.5px #030810;transition:all .4s ease}
+.eyebrow::after{content:"";position:absolute;bottom:-1px;left:0;width:59px;height:7px;background-color:#030810;border-radius:50%;transition:all .4s ease}
+.robot-eye.right-eye::before{content:"";position:absolute;top:100%;bottom:-15px;left:0;width:50px;background-color:#030810;border-radius:85%;transition:all .5s ease;transform:rotate(180deg)}
+.robot-eye.left-eye::before{content:"";position:absolute;top:100%;bottom:-15px;left:0;width:50px;background-color:#030810;border-radius:85%;transition:all .5s ease;transform:rotate(180deg)}
+
+/* Existing */
+.robot-eye.blink{animation:blink-animation 2.4s infinite ease-in-out,eye-glow 3s ease-in-out infinite}
+.robot-eye.moon-phase{border-radius:50%;transition:all .5s ease,transform 2s;animation:moon-phase 1s}
+.robot-eye.moon-phase::before{content:"";position:absolute;top:11px;left:0;width:50px;height:55px;background-color:#030810;border-radius:85%;box-shadow:0 0 2.5px #030810;transition:all .5s ease;transform:rotate(180deg)}
+.robot-eye.right-eye.wink{border-radius:50%;animation:moon-phase 1s}
+.robot-eye.right-eye.wink::before{content:"";position:absolute;top:11px;left:0;width:50px;height:55px;background-color:#030810;border-radius:85%;box-shadow:0 0 2.5px #030810;transition:all .5s ease;transform:rotate(180deg)}
+.robot-eye.sleeping{background-color:#fff;width:50px;height:8px;box-shadow:none;transition:all .5s ease}
+.robot-eye.look-right{transform:translateX(30px)}.robot-eye.look-left{transform:translateX(-30px)}
+.robot-mouth.look-right{transform:translate(-50%) translateX(30px)}.robot-mouth.look-left{transform:translate(-50%) translateX(-30px)}
+.robot-face.look-right::before,.robot-face.look-right::after{transform:translateX(30px)}
+.robot-face.look-left::before,.robot-face.look-left::after{transform:translateX(-30px)}
+
+/* Surprised */
+.robot-eye.surprised{border-radius:50%;width:58px;height:68px;transition:all .4s ease}
+.robot-eye.surprised::before{display:none}
+.robot-mouth.surprised{border-radius:50%;width:20px;height:20px;bottom:-12px;transition:all .4s ease}
+
+/* Sad */
+.robot-face.sad-face .eyebrow{transform:translateX(-50%) rotate(10deg) translateY(4px)}
+.robot-face.sad-face #browR{transform:translateX(-50%) rotate(-10deg) translateY(4px)}
+.robot-mouth.sad{border-radius:35px 35px 0 0;bottom:-1px;width:28px;height:9px;transition:all .4s ease}
+
+/* Angry */
+.robot-face.angry-face #browL{transform:translateX(-50%) rotate(-18deg) translateY(6px)}
+.robot-face.angry-face #browR{transform:translateX(-50%) rotate(18deg) translateY(6px)}
+.robot-mouth.angry{width:22px;height:6px;border-radius:35px 35px 0 0;bottom:-1px;transition:all .4s ease}
+
+/* Love */
+.robot-eye.love{background:transparent;border-radius:0;box-shadow:none;display:flex;align-items:center;justify-content:center;animation:love-pulse .8s ease-in-out infinite}
+.robot-eye.love::before{background:transparent !important;display:none}
+.robot-eye.love::after{content:'♥';color:#ff3366;position:absolute;top:50%;left:50%;transform:translate(-50%,-52%);font-size:40px}
+.robot-mouth.love{border-radius:50%/0 0 120% 120%;width:30px;height:10px;bottom:0;transition:all .4s ease}
+
+/* Thinking */
+.robot-eye.think-l{transform:scaleY(.4) scaleX(.95);transition:all .4s ease}
+.robot-mouth.think{width:12px;height:8px;border-radius:35px;left:60%;transition:all .4s ease}
+
+/* Excited */
+.robot-eye.excited{background:transparent;border-radius:0;box-shadow:none;animation:spin-star .6s linear infinite}
+.robot-eye.excited::before{background:transparent !important;display:none}
+.robot-eye.excited::after{content:'✦';color:white;font-size:42px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.robot-mouth.excited{width:36px;height:14px;border-radius:50%/0 0 120% 120%;bottom:-4px;transition:all .4s ease}
+
+/* Crying tears */
+.tear{display:none;position:absolute;width:7px;height:16px;background:#88ccff;border-radius:50% 50% 60% 60%;z-index:200;animation:tear-fall .8s ease-in infinite}
+.tear-l{left:38px;top:52px}
+.tear-r{right:38px;top:52px}
+.robot-mouth.cry{border-radius:35px 35px 0 0;bottom:-1px;width:26px;height:8px;transition:all .4s ease}
+
+/* Mouth base */
+.robot-mouth{position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);background-color:white;box-shadow:0 0 4px rgba(255,255,255,.12);width:25px;height:8px;border-radius:35px;transition:all .5s ease}
+.robot-mouth.smiling{bottom:0;left:50%;transform:translateX(-50%);background-color:white;width:25px;height:8px;border-radius:50%/0 0 120% 120%;transition:all .5s ease;animation:smile 1s}
+.robot-mouth.wink{width:40px;height:25px;border-radius:8px 8px 100px 100px;background:#fff;bottom:-16px;transition:all .5s ease;animation:mouth-move 1s}
+
+.zzz{display:none;position:absolute;top:-20px;right:10px;color:white;font-size:24px;animation:zzz-animation 2s infinite;transform-origin:center bottom}
+
+/* Keyframes */
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes ambient-pulse{0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.07)}}
+@keyframes cheek-pulse{0%,100%{opacity:.5}50%{opacity:.78}}
+@keyframes eye-glow{0%,100%{box-shadow:0 0 6px rgba(255,255,255,.18),0 0 14px rgba(200,220,255,.06)}50%{box-shadow:0 0 11px rgba(255,255,255,.3),0 0 24px rgba(200,220,255,.1)}}
+@keyframes blink-animation{0%,90%,100%{height:60px}95%{height:5px}}
+@keyframes moon-phase{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+@keyframes smile{0%{bottom:0}30%{bottom:-5px}70%,100%{bottom:0}}
+@keyframes zzz-animation{0%,100%{opacity:1;transform:scale(1) translateY(0)}50%{opacity:0;transform:scale(1.2) translateY(-15px)}}
+@keyframes up-down{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+@keyframes mouth-move{0%{bottom:-16px}50%{bottom:-20px}100%{bottom:-16px}}
+@keyframes love-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@keyframes spin-star{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes tear-fall{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(14px)}}
+@keyframes spark-rise{0%{transform:translate(0,0) scale(1);opacity:.85}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+</style>
+</head>
+<body ondblclick="pythonObject && pythonObject.goToAnotherPage()">
+
+<div class="ambient"></div>
+<div class="ambient2"></div>
+<svg class="sparks" id="sparks" xmlns="http://www.w3.org/2000/svg"></svg>
+
+<div class="float-wrap">
+  <div class="robot-face" id="face">
+    <div class="ear ear-l" id="earL"></div>
+    <div class="ear ear-r" id="earR"></div>
+    <div class="tear tear-l" id="tearL"></div>
+    <div class="tear tear-r" id="tearR"></div>
+    <div class="robot-eye left-eye blink" id="leftEye"><div class="eyebrow" id="browL"></div></div>
+    <div class="robot-eye right-eye blink" id="rightEye"><div class="eyebrow" id="browR"></div></div>
+    <div class="robot-mouth" id="mouth"></div>
+    <div class="zzz" id="zzz">Z</div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/roslib@1.0.0/build/roslib.min.js"></script>
+<script>
+(function(){
+  const PAD=.92,BW=270,BH=230;
+  function fitFace(){
+    const w=document.documentElement.clientWidth||innerWidth,h=document.documentElement.clientHeight||innerHeight;
+    if(!w||!h){requestAnimationFrame(fitFace);return;}
+    const s=PAD*Math.min(w/BW,h/BH);
+    document.documentElement.style.setProperty("--face-scale",String(Math.max(1.5,Math.min(s,26))));
+  }
+  window.addEventListener("resize",fitFace);
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fitFace);else fitFace();
+})();
+const face=document.getElementById('face'),mouth=document.getElementById('mouth'),leftEye=document.getElementById('leftEye'),rightEye=document.getElementById('rightEye'),zzz=document.getElementById('zzz'),earL=document.getElementById('earL'),earR=document.getElementById('earR'),tearL=document.getElementById('tearL'),tearR=document.getElementById('tearR'),sparks=document.getElementById('sparks');
+let current='idle';
+
+function clearAll(){
+  [leftEye,rightEye].forEach(e=>{e.className='robot-eye';e.style.animation='';});
+  leftEye.classList.add('left-eye');rightEye.classList.add('right-eye');
+  mouth.className='robot-mouth';
+  face.className='robot-face';
+  zzz.style.display='none';
+  tearL.style.display='none';tearR.style.display='none';
+  earL.style.transform='';earR.style.transform='';
+}
+
+function twitchEar(el,dir){el.style.transition='transform .18s ease';el.style.transform=`rotate(${dir*9}deg)`;setTimeout(()=>{el.style.transform=`rotate(${dir*-5}deg)`},180);setTimeout(()=>{el.style.transform='rotate(0deg)'},360);}
+function twitchEars(){setTimeout(()=>{twitchEar(earL,-1);twitchEar(earR,1)},80);}
+
+function spawnSparks(){
+  for(let i=0;i<14;i++){
+    const a=Math.random()*Math.PI*2,d=70+Math.random()*90;
+    const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx','50%');c.setAttribute('cy','50%');c.setAttribute('r',1.5+Math.random()*2.5);
+    c.setAttribute('fill',Math.random()>.5?'white':'#b0d4ff');
+    c.style.cssText=`--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-35}px;animation:spark-rise ${550+Math.random()*500}ms ease-out forwards;opacity:0`;
+    sparks.appendChild(c);setTimeout(()=>c.remove(),1100);
+  }
+}
+
+/* Expression map — called externally too (ROS) */
+window.setExpression = function(name){
+  clearAll();
+  current=name;
+  switch(name){
+    case 'idle':
+      [leftEye,rightEye].forEach(e=>e.classList.add('blink'));
+      break;
+    case 'happy':
+      [leftEye,rightEye].forEach(e=>e.classList.add('moon-phase'));
+      mouth.classList.add('smiling');
+      spawnSparks();twitchEars();
+      break;
+    case 'sad':
+      [leftEye,rightEye].forEach(e=>e.classList.add('sad','blink'));
+      face.classList.add('sad-face');
+      mouth.classList.add('sad');
+      break;
+    case 'surprised':
+      [leftEye,rightEye].forEach(e=>e.classList.add('surprised'));
+      mouth.classList.add('surprised');
+      twitchEars();
+      break;
+    case 'wink':
+      rightEye.classList.add('wink');
+      leftEye.style.animation='up-down 1s';
+      mouth.classList.add('wink');
+      twitchEar(earR,1);
+      break;
+    case 'angry':
+      [leftEye,rightEye].forEach(e=>e.classList.add('blink'));
+      face.classList.add('angry-face');
+      mouth.classList.add('angry');
+      break;
+    case 'love':
+      [leftEye,rightEye].forEach(e=>e.classList.add('love'));
+      mouth.classList.add('love');
+      spawnSparks();
+      break;
+    case 'think':
+      leftEye.classList.add('think-l','blink');
+      rightEye.classList.add('blink');
+      mouth.classList.add('think');
+      break;
+    case 'excited':
+      [leftEye,rightEye].forEach(e=>e.classList.add('excited'));
+      mouth.classList.add('excited');
+      spawnSparks();twitchEars();
+      break;
+    case 'cry':
+      [leftEye,rightEye].forEach(e=>e.classList.add('sad','blink'));
+      face.classList.add('sad-face');
+      mouth.classList.add('cry');
+      tearL.style.display='block';tearR.style.display='block';
+      break;
+    case 'sleep':
+      [leftEye,rightEye].forEach(e=>e.classList.add('sleeping'));
+      zzz.style.display='block';
+      break;
+    case 'look-left':
+      [leftEye,rightEye].forEach(e=>e.classList.add('look-left','blink'));
+      mouth.classList.add('look-left');face.classList.add('look-left');
+      break;
+    case 'look-right':
+      [leftEye,rightEye].forEach(e=>e.classList.add('look-right','blink'));
+      mouth.classList.add('look-right');face.classList.add('look-right');
+      break;
+  }
+  if(!['sleep','look-left','look-right','idle'].includes(name)){
+    setTimeout(()=>window.setExpression('idle'),2500);
+  }
+};
+
+/* Keyboard */
+document.addEventListener('keydown',e=>{
+  const map={h:'happy',s:'sad',u:'surprised',w:'wink',q:'angry',l:'love',t:'think',e:'excited',c:'cry',z:'sleep',r:'idle',arrowleft:'look-left',arrowright:'look-right'};
+  const k=map[e.key.toLowerCase()]||map[e.key];
+  if(k)window.setExpression(k);
+});
+
+/* Random ear twitches */
+(function idle_ears(){setTimeout(()=>{if(['idle','look-left','look-right'].includes(current)){const p=Math.random()>.5;twitchEar(p?earL:earR,p?-1:1);}idle_ears();},4500+Math.random()*7000)})();
+
+window.setExpression('idle');
+
+/* QWebChannel + ROS */
+document.addEventListener('DOMContentLoaded',()=>{
+  try{new QWebChannel(qt.webChannelTransport,ch=>{window.pythonObject=ch.objects.pythonObject;});}catch(e){}
+  try{
+    const rosUrl=window.ROBOT_ROSBRIDGE_URL||'ws://localhost:9090';
+    const cmdTopic=window.ROBOT_CMD_VEL_TOPIC||'/cmd_vel';
+    const cmdMsgType=window.ROBOT_CMD_VEL_MESSAGE_TYPE||'geometry_msgs/msg/Twist';
+    const ros=new ROSLIB.Ros({url:rosUrl});
+    ros.on('error',function(){});
+    ros.on('close',function(){});
+    const cmdVel=new ROSLIB.Topic({ros,name:cmdTopic,messageType:cmdMsgType});
+    let dir=null;
+    cmdVel.subscribe(msg=>{
+      const az=(msg&&msg.angular&&typeof msg.angular.z==='number')?msg.angular.z:0;
+      if(az>0.1){dir='left';window.setExpression('look-left');}
+      else if(az<-0.1){dir='right';window.setExpression('look-right');}
+      else{dir=null;window.setExpression('idle');}
+    });
+    setInterval(()=>{if(dir)window.setExpression('look-'+dir);},100);
+  }catch(e){}
+});
+</script>
+</body>
+</html>

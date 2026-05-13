@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+# waiter_robot_navigation_interfaces/srv/NavigateToTable.srv
+# ----------------------------------------------------------
+# Build this with: colcon build --packages-select waiter_robot_navigation_interfaces
+#
+# Request
+string[] table_ids     # e.g. ["button1", "button3", "kitchen"]
+---
+# Response
+bool   success
+string message

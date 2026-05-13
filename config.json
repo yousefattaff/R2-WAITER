@@ -1,0 +1,17 @@
+{
+  "app": {
+    "name": "Waiter Robot",
+    "version": "2.0.0",
+    "language": "ar",
+    "full_screen": true
+  },
+  "tables": {
+    "total_count": 12
+  },
+  "turtle": {
+    "rosbridge_url": "ws://localhost:9090",
+    "cmd_vel_topic": "/cmd_vel",
+    "cmd_vel_message_type": "geometry_msgs/msg/Twist",
+    "nav_action": "/navigate_to_pose"
+  }
+}

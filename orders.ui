@@ -1,0 +1,1934 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1064</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1024</width>
+    <height>600</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>16777215</width>
+    <height>16777215</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">background-color: #313a46;</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <property name="minimumSize">
+    <size>
+     <width>1024</width>
+     <height>600</height>
+    </size>
+   </property>
+   <property name="maximumSize">
+    <size>
+     <width>16777215</width>
+     <height>600</height>
+    </size>
+   </property>
+   <layout class="QHBoxLayout" name="horizontalLayout_9">
+    <item>
+     <widget class="QWidget" name="icon_widget" native="true">
+      <property name="enabled">
+       <bool>true</bool>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>120</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>120</width>
+        <height>16777215</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QWidget{
+	background-color: rgb(0, 0, 0);
+}
+
+QPushButton{
+	color: rgb(255, 255, 255);
+   	height:30px;
+	border:none;
+}</string>
+      </property>
+      <layout class="QHBoxLayout" name="horizontalLayout_4">
+       <item>
+        <layout class="QVBoxLayout" name="verticalLayout_13">
+         <property name="spacing">
+          <number>15</number>
+         </property>
+         <item>
+          <widget class="QPushButton" name="trays_icon">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="font">
+            <font>
+             <family>Open Sans,sans-serif</family>
+             <pointsize>-1</pointsize>
+            </font>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background-color: rgb(136, 138, 133); /* Specific grey background */
+    color: #FFF; /* White text color for contrast */
+    border: 2px solid #FFF; /* White border */
+    padding: 5px 15px; /* Padding around the text for a nicer look */
+    font-family: &quot;Open Sans&quot;, sans-serif; /* Assuming a specific font, adjust as needed */
+    font-size: 14px; /* Font size for readability */
+}
+
+QPushButton:pressed {
+    background-color: rgb(116, 118, 113); /* Slightly darker grey when pressed for feedback */
+    /* Adjust padding to simulate movement if desired */
+    padding-top: 3px;
+    padding-bottom: 7px;
+}
+
+QPushButton:checked {
+	background-color: rgb(85, 87, 83);
+    /* Adjust padding to simulate movement if desired */
+ font-weight:bold;
+color:rgb(255, 255, 255);
+}
+
+</string>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+           <property name="icon">
+            <iconset resource="resources.qrc">
+             <normaloff>:/images and icons/icons_images/activity-feed-32.png</normaloff>:/images and icons/icons_images/activity-feed-32.png</iconset>
+           </property>
+           <property name="iconSize">
+            <size>
+             <width>40</width>
+             <height>40</height>
+            </size>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+           <property name="autoExclusive">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="settings_icon">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background-color: rgb(136, 138, 133); /* Specific grey background */
+    color: #FFF; /* White text color for contrast */
+    border: 2px solid #FFF; /* White border */
+    padding: 5px 15px; /* Padding around the text for a nicer look */
+    font-family: &quot;Open Sans&quot;, sans-serif; /* Assuming a specific font, adjust as needed */
+    font-size: 14px; /* Font size for readability */
+}
+
+QPushButton:pressed {
+    background-color: rgb(116, 118, 113); /* Slightly darker grey when pressed for feedback */
+    /* Adjust padding to simulate movement if desired */
+    padding-top: 3px;
+    padding-bottom: 7px;
+}
+
+QPushButton:checked {
+	background-color: rgb(85, 87, 83);
+    /* Adjust padding to simulate movement if desired */
+ font-weight:bold;
+color:rgb(255, 255, 255);
+}
+
+</string>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+           <property name="icon">
+            <iconset resource="resources.qrc">
+             <normaloff>:/images and icons/icons_images/settings.png</normaloff>:/images and icons/icons_images/settings.png</iconset>
+           </property>
+           <property name="iconSize">
+            <size>
+             <width>40</width>
+             <height>40</height>
+            </size>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+           <property name="autoExclusive">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="verticalSpacer_3">
+           <property name="orientation">
+            <enum>Qt::Vertical</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>20</width>
+             <height>608</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="exit_with_icon">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background-color: rgb(136, 138, 133); /* Specific grey background */
+    color: #FFF; /* White text color for contrast */
+    border: 2px solid #FFF; /* White border */
+    padding: 5px 15px; /* Padding around the text for a nicer look */
+    font-family: &quot;Open Sans&quot;, sans-serif; /* Assuming a specific font, adjust as needed */
+    font-size: 14px; /* Font size for readability */
+}
+
+QPushButton:pressed {
+    background-color: rgb(116, 118, 113); /* Slightly darker grey when pressed for feedback */
+    /* Adjust padding to simulate movement if desired */
+    padding-top: 3px;
+    padding-bottom: 7px;
+}
+
+
+</string>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+           <property name="icon">
+            <iconset resource="resources.qrc">
+             <normaloff>:/images and icons/icons_images/exit.png</normaloff>:/images and icons/icons_images/exit.png</iconset>
+           </property>
+           <property name="iconSize">
+            <size>
+             <width>40</width>
+             <height>40</height>
+            </size>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+           <property name="autoExclusive">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayout">
+      <item>
+       <widget class="QStackedWidget" name="stackedWidget">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>600</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>1000000</width>
+          <height>16777215</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: #313a46;</string>
+        </property>
+        <property name="currentIndex">
+         <number>1</number>
+        </property>
+        <widget class="QWidget" name="settings_page">
+         <property name="enabled">
+          <bool>true</bool>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>898</width>
+           <height>600</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>898</width>
+           <height>600</height>
+          </size>
+         </property>
+         <layout class="QGridLayout" name="gridLayout_5">
+          <item row="1" column="0">
+           <layout class="QVBoxLayout" name="verticalLayout_17">
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_6">
+              <item>
+               <spacer name="horizontalSpacer_3">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>168</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <layout class="QGridLayout" name="gridLayout_4">
+                <property name="spacing">
+                 <number>15</number>
+                </property>
+                <item row="2" column="2">
+                 <widget class="QPushButton" name="k9">
+                  <property name="minimumSize">
+                   <size>
+                    <width>80</width>
+                    <height>80</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>80</width>
+                    <height>80</height>
+                   </size>
+                  </property>
+                  <property name="font">
+                   <font>
+                    <pointsize>-1</pointsize>
+                   </font>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true"> QPushButton {
+        background-color: #4A90E2;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 10px;
+        font-size: 30px;
+    }
+    QPushButton:hover {
+        background-color: #0076FF;
+    }
+    QPushButton:pressed {
+        background-color: #005999;
+    }</string>
+                  </property>
+                  <property name="text">
+                   <string>9</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="1">
+                 <widget class="QPushButton" name="k5">
+                  <property name="minimumSize">
+                   <size>
+                    <width>80</width>
+                    <height>80</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>80</width>
+                    <height>80</height>
+                   </size>
+                  </property>
+                  <property name="font">
+                   <font>
+                    <pointsize>-1</pointsize>
+                   </font>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true"> QPushButton {
+        background-color: #4A90E2;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 10px;
+        font-size: 30px;
+    }
+    QPushButton:hover {
+        background-color: #0076FF;
+    }
+    QPushButton:pressed {
+        background-color: #005999;
+    }</string>
+                  </property>
+                  <property name="text">
+                   <string>5</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="2">
+                 <widget class="QPushButton" name="k6">
+                  <property name="minimumSize">
+                   <size>
+                    <width>80</width>
+                    <height>80</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>80</width>
+                    <height>80</height>
+                   </size>
+                  </property>
+                  <property name="font">
+                   <font>
+                    <pointsize>-1</pointsize>
+                   </font>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true"> QPushButton {
+        background-color: #4A90E2;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 10px;
+        font-size: 30px;
+    }
+    QPushButton:hover {
+        background-color: #0076FF;
+    }
+    QPushButton:pressed {
+        background-color: #005999;
+    }</string>
+                  </property>
+                  <property name="text">
+                   <string>6</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="0" column="0">
+                 <widget class="QPushButton" name="k1">
+                  <property name="minimumSize">
+                   <size>
+                    <width>80</width>
+                    <height>80</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>80</width>
+                    <height>80</height>
+                   </size>
+                  </property>
+                  <property name="font">
+                   <font>
+                    <pointsize>-1</pointsize>
+                   </font>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true"> QPushButton {
+        background-color: #4A90E2;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 10px;
+        font-size: 30px;
+    }
+    QPushButton:hover {
+        background-color: #0076FF;
+    }
+    QPushButton:pressed {
+        background-color: #005999;
+    }</string>
+                  </property>
+                  <property name="text">
+                   <string>1</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="0" column="2">
+                 <widget class="QPushButton" name="k3">
+                  <property name="minimumSize">
+                   <size>
+                    <width>80</width>
+                    <height>80</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>80</width>
+                    <height>80</height>
+                   </size>
+                  </property>
+                  <property name="font">
+                   <font>
+                    <pointsize>-1</pointsize>
+                   </font>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true"> QPushButton {
+        background-color: #4A90E2;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 10px;
+        font-size: 30px;
+    }
+    QPushButton:hover {
+        background-color: #0076FF;
+    }
+    QPushButton:pressed {
+        background-color: #005999;
+    }</string>
+                  </property>
+                  <property name="text">
+                   <string>3</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="0" column="1">
+                 <widget class="QPushButton" name="k2">
+                  <property name="minimumSize">
+                   <size>
+                    <width>80</width>
+                    <height>80</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>80</width>
+                    <height>80</height>
+                   </size>
+                  </property>
+                  <property name="font">
+                   <font>
+                    <pointsize>-1</pointsize>
+                   </font>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true"> QPushButton {
+        background-color: #4A90E2;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 10px;
+        font-size: 30px;
+    }
+    QPushButton:hover {
+        background-color: #0076FF;
+    }
+    QPushButton:pressed {
+        background-color: #005999;
+    }</string>
+                  </property>
+                  <property name="text">
+                   <string>2</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="0">
+                 <widget class="QPushButton" name="k4">
+                  <property name="minimumSize">
+                   <size>
+                    <width>80</width>
+                    <height>80</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>80</width>
+                    <height>80</height>
+                   </size>
+                  </property>
+                  <property name="font">
+                   <font>
+                    <pointsize>-1</pointsize>
+                   </font>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true"> QPushButton {
+        background-color: #4A90E2;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 10px;
+        font-size: 30px;
+    }
+    QPushButton:hover {
+        background-color: #0076FF;
+    }
+    QPushButton:pressed {
+        background-color: #005999;
+    }</string>
+                  </property>
+                  <property name="text">
+                   <string>4</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="0">
+                 <widget class="QPushButton" name="k7">
+                  <property name="minimumSize">
+                   <size>
+                    <width>80</width>
+                    <height>80</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>80</width>
+                    <height>80</height>
+                   </size>
+                  </property>
+                  <property name="font">
+                   <font>
+                    <pointsize>-1</pointsize>
+                   </font>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true"> QPushButton {
+        background-color: #4A90E2;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 10px;
+        font-size: 30px;
+    }
+    QPushButton:hover {
+        background-color: #0076FF;
+    }
+    QPushButton:pressed {
+        background-color: #005999;
+    }</string>
+                  </property>
+                  <property name="text">
+                   <string>7</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="1">
+                 <widget class="QPushButton" name="k8">
+                  <property name="minimumSize">
+                   <size>
+                    <width>80</width>
+                    <height>80</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>80</width>
+                    <height>80</height>
+                   </size>
+                  </property>
+                  <property name="font">
+                   <font>
+                    <pointsize>-1</pointsize>
+                   </font>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true"> QPushButton {
+        background-color: #4A90E2;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 10px;
+        font-size: 30px;
+    }
+    QPushButton:hover {
+        background-color: #0076FF;
+    }
+    QPushButton:pressed {
+        background-color: #005999;
+    }</string>
+                  </property>
+                  <property name="text">
+                   <string>8</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="3" column="1">
+                 <widget class="QPushButton" name="k0">
+                  <property name="minimumSize">
+                   <size>
+                    <width>80</width>
+                    <height>80</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>80</width>
+                    <height>80</height>
+                   </size>
+                  </property>
+                  <property name="font">
+                   <font>
+                    <pointsize>-1</pointsize>
+                   </font>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true"> QPushButton {
+        background-color: #4A90E2;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 10px;
+        font-size: 30px;
+    }
+    QPushButton:hover {
+        background-color: #0076FF;
+    }
+    QPushButton:pressed {
+        background-color: #005999;
+    }</string>
+                  </property>
+                  <property name="text">
+                   <string>0</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <spacer name="horizontalSpacer_6">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>40</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <layout class="QGridLayout" name="gridLayout_2">
+                <item row="0" column="0">
+                 <widget class="QPushButton" name="SUMBIT">
+                  <property name="minimumSize">
+                   <size>
+                    <width>200</width>
+                    <height>100</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>210</width>
+                    <height>100</height>
+                   </size>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true"> QPushButton {
+                background-color: #007bff; /* Primary background color */
+                color: white; /* Text color */
+                border: none; /* Remove default border */
+                padding: 12px 24px; /* Padding for the button */
+                font-size: 16px; /* Font size */
+                border-radius: 4px; /* Rounded corners */
+            }
+
+            QPushButton:hover {
+                background-color: #0056b3; /* Darker shade on hover */
+            }
+
+            QPushButton:pressed {
+                background-color: #004085; /* Even darker shade when clicked */
+            }
+
+            QPushButton:disabled {
+                background-color: #6c757d; /* Disabled background color */
+                color: #ccc; /* Disabled text color */
+            }</string>
+                  </property>
+                  <property name="text">
+                   <string>ENTER</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="0">
+                 <widget class="QPushButton" name="DELETE">
+                  <property name="minimumSize">
+                   <size>
+                    <width>200</width>
+                    <height>100</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>210</width>
+                    <height>100</height>
+                   </size>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true"> QPushButton {
+                background-color: #007bff; /* Primary background color */
+                color: white; /* Text color */
+                border: none; /* Remove default border */
+                padding: 12px 24px; /* Padding for the button */
+                font-size: 16px; /* Font size */
+                border-radius: 4px; /* Rounded corners */
+            }
+
+            QPushButton:hover {
+                background-color: #0056b3; /* Darker shade on hover */
+            }
+
+            QPushButton:pressed {
+                background-color: #004085; /* Even darker shade when clicked */
+            }
+
+            QPushButton:disabled {
+                background-color: #6c757d; /* Disabled background color */
+                color: #ccc; /* Disabled text color */
+            }</string>
+                  </property>
+                  <property name="text">
+                   <string>DELETE</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <spacer name="horizontalSpacer_5">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>188</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <spacer name="verticalSpacer_12">
+              <property name="orientation">
+               <enum>Qt::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>17</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item row="0" column="0">
+           <layout class="QHBoxLayout" name="horizontalLayout_7">
+            <item>
+             <spacer name="horizontalSpacer_8">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>108</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <layout class="QVBoxLayout" name="verticalLayout_18">
+              <item>
+               <spacer name="verticalSpacer_10">
+                <property name="orientation">
+                 <enum>Qt::Vertical</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>20</width>
+                  <height>68</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="OTB">
+                <property name="minimumSize">
+                 <size>
+                  <width>600</width>
+                  <height>60</height>
+                 </size>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Open Sans Light</family>
+                  <pointsize>16</pointsize>
+                 </font>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">    QLineEdit
+    {
+       border: 2px solid rgb(37, 39, 48);
+       border-radius: 20px;
+       color: #fff;
+		padding-left:20px;
+       padding-right:20px;
+		background-color: rgb(36, 34, 44);
+    }</string>
+                </property>
+                <property name="text">
+                 <string/>
+                </property>
+                <property name="maxLength">
+                 <number>6</number>
+                </property>
+                <property name="readOnly">
+                 <bool>false</bool>
+                </property>
+                <property name="placeholderText">
+                 <string>Enter OTB</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="verticalSpacer_14">
+                <property name="orientation">
+                 <enum>Qt::Vertical</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>20</width>
+                  <height>40</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_7">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>168</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="tray_page">
+         <layout class="QHBoxLayout" name="horizontalLayout_5">
+          <item>
+           <layout class="QVBoxLayout" name="verticalLayout_16">
+            <item>
+             <spacer name="verticalSpacer_8">
+              <property name="orientation">
+               <enum>Qt::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>98</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QWidget" name="widget_2" native="true">
+              <property name="minimumSize">
+               <size>
+                <width>246</width>
+                <height>517</height>
+               </size>
+              </property>
+              <layout class="QGridLayout" name="gridLayout_3">
+               <item row="1" column="0">
+                <widget class="QLabel" name="label">
+                 <property name="enabled">
+                  <bool>true</bool>
+                 </property>
+                 <property name="minimumSize">
+                  <size>
+                   <width>300</width>
+                   <height>499</height>
+                  </size>
+                 </property>
+                 <property name="text">
+                  <string/>
+                 </property>
+                 <property name="pixmap">
+                  <pixmap resource="resources.qrc">:/images and icons/icons_images/robot_body-fotor-bg-remover-2024032513267.png</pixmap>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+              <widget class="QWidget" name="gridLayoutWidget_2">
+               <property name="geometry">
+                <rect>
+                 <x>20</x>
+                 <y>230</y>
+                 <width>201</width>
+                 <height>81</height>
+                </rect>
+               </property>
+               <layout class="QGridLayout" name="tray2Layout"/>
+              </widget>
+              <widget class="QWidget" name="gridLayoutWidget_4">
+               <property name="geometry">
+                <rect>
+                 <x>20</x>
+                 <y>320</y>
+                 <width>201</width>
+                 <height>81</height>
+                </rect>
+               </property>
+               <layout class="QGridLayout" name="tray3Layout"/>
+              </widget>
+              <widget class="QWidget" name="gridLayoutWidget">
+               <property name="geometry">
+                <rect>
+                 <x>20</x>
+                 <y>140</y>
+                 <width>201</width>
+                 <height>81</height>
+                </rect>
+               </property>
+               <layout class="QGridLayout" name="tray1Layout"/>
+              </widget>
+             </widget>
+            </item>
+            <item>
+             <spacer name="verticalSpacer_9">
+              <property name="orientation">
+               <enum>Qt::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>108</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_4">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="verticalLayout_15">
+            <item>
+             <spacer name="verticalSpacer_center_gap">
+              <property name="orientation">
+               <enum>Qt::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>32</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_2">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>32</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="verticalLayout_14">
+            <item>
+             <spacer name="verticalSpacer_6">
+              <property name="orientation">
+               <enum>Qt::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>118</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <layout class="QVBoxLayout" name="verticalLayout">
+              <item>
+               <widget class="QWidget" name="tables" native="true">
+                <property name="minimumSize">
+                 <size>
+                  <width>400</width>
+                  <height>400</height>
+                 </size>
+                </property>
+                <property name="maximumSize">
+                 <size>
+                  <width>400</width>
+                  <height>400</height>
+                 </size>
+                </property>
+                <layout class="QGridLayout" name="gridLayout">
+                 <item row="2" column="1">
+                  <widget class="QPushButton" name="button8">
+                   <property name="minimumSize">
+                    <size>
+                     <width>80</width>
+                     <height>80</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>200</width>
+                     <height>80</height>
+                    </size>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QPushButton {
+    background-color: #111827; /* Dark navy blue background */
+    color: #FFFFFF; /* White text */
+    border: 1px solid transparent; /* Transparent border */
+    border-radius: 12px; /* Rounded corners, .75rem approximated to pixels */
+    font-family: &quot;Inter var&quot;, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif; /* Font family fallbacks */
+    font-size: 18px; /* Font size, 1.125rem approximated to pixels */
+    font-weight: 600; /* Semi-bold font weight */
+    padding: 12px 19px; /* Padding, .75rem 1.2rem approximated to pixels */
+    text-align: center; /* Center text alignment - Note: This may not be directly applicable in Qt styles */
+    /* No direct equivalent for text-decoration in QPushButton */
+    /* Transition effects for hover and focus are not directly translatable to Qt stylesheet */
+}
+
+QPushButton:hover {
+    background-color: #374151; /* Darker blue on hover */
+}
+
+QPushButton:pressed {
+    /* Customize for a pressed state, possibly lighter or darker to indicate interaction */
+    background-color: #293746; /* Making up a color for pressed state for demonstration */
+}
+
+QPushButton:focus {
+    /* Qt does not support :focus directly in stylesheets. Consider using focus policy and programmatically set border on focus */
+}
+</string>
+                   </property>
+                   <property name="text">
+                    <string>T08</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="3" column="2">
+                  <widget class="QPushButton" name="button12">
+                   <property name="minimumSize">
+                    <size>
+                     <width>80</width>
+                     <height>80</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>200</width>
+                     <height>80</height>
+                    </size>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QPushButton {
+    background-color: #111827; /* Dark navy blue background */
+    color: #FFFFFF; /* White text */
+    border: 1px solid transparent; /* Transparent border */
+    border-radius: 12px; /* Rounded corners, .75rem approximated to pixels */
+    font-family: &quot;Inter var&quot;, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif; /* Font family fallbacks */
+    font-size: 18px; /* Font size, 1.125rem approximated to pixels */
+    font-weight: 600; /* Semi-bold font weight */
+    padding: 12px 19px; /* Padding, .75rem 1.2rem approximated to pixels */
+    text-align: center; /* Center text alignment - Note: This may not be directly applicable in Qt styles */
+    /* No direct equivalent for text-decoration in QPushButton */
+    /* Transition effects for hover and focus are not directly translatable to Qt stylesheet */
+}
+
+QPushButton:hover {
+    background-color: #374151; /* Darker blue on hover */
+}
+
+QPushButton:pressed {
+    /* Customize for a pressed state, possibly lighter or darker to indicate interaction */
+    background-color: #293746; /* Making up a color for pressed state for demonstration */
+}
+
+QPushButton:focus {
+    /* Qt does not support :focus directly in stylesheets. Consider using focus policy and programmatically set border on focus */
+}
+</string>
+                   </property>
+                   <property name="text">
+                    <string>T12</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="3" column="1">
+                  <widget class="QPushButton" name="button11">
+                   <property name="minimumSize">
+                    <size>
+                     <width>80</width>
+                     <height>80</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>200</width>
+                     <height>80</height>
+                    </size>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QPushButton {
+    background-color: #111827; /* Dark navy blue background */
+    color: #FFFFFF; /* White text */
+    border: 1px solid transparent; /* Transparent border */
+    border-radius: 12px; /* Rounded corners, .75rem approximated to pixels */
+    font-family: &quot;Inter var&quot;, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif; /* Font family fallbacks */
+    font-size: 18px; /* Font size, 1.125rem approximated to pixels */
+    font-weight: 600; /* Semi-bold font weight */
+    padding: 12px 19px; /* Padding, .75rem 1.2rem approximated to pixels */
+    text-align: center; /* Center text alignment - Note: This may not be directly applicable in Qt styles */
+    /* No direct equivalent for text-decoration in QPushButton */
+    /* Transition effects for hover and focus are not directly translatable to Qt stylesheet */
+}
+
+QPushButton:hover {
+    background-color: #374151; /* Darker blue on hover */
+}
+
+QPushButton:pressed {
+    /* Customize for a pressed state, possibly lighter or darker to indicate interaction */
+    background-color: #293746; /* Making up a color for pressed state for demonstration */
+}
+
+QPushButton:focus {
+    /* Qt does not support :focus directly in stylesheets. Consider using focus policy and programmatically set border on focus */
+}
+</string>
+                   </property>
+                   <property name="text">
+                    <string>T11</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="0">
+                  <widget class="QPushButton" name="button4">
+                   <property name="minimumSize">
+                    <size>
+                     <width>80</width>
+                     <height>80</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>200</width>
+                     <height>80</height>
+                    </size>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QPushButton {
+    background-color: #111827; /* Dark navy blue background */
+    color: #FFFFFF; /* White text */
+    border: 1px solid transparent; /* Transparent border */
+    border-radius: 12px; /* Rounded corners, .75rem approximated to pixels */
+    font-family: &quot;Inter var&quot;, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif; /* Font family fallbacks */
+    font-size: 18px; /* Font size, 1.125rem approximated to pixels */
+    font-weight: 600; /* Semi-bold font weight */
+    padding: 12px 19px; /* Padding, .75rem 1.2rem approximated to pixels */
+    text-align: center; /* Center text alignment - Note: This may not be directly applicable in Qt styles */
+    /* No direct equivalent for text-decoration in QPushButton */
+    /* Transition effects for hover and focus are not directly translatable to Qt stylesheet */
+}
+
+QPushButton:hover {
+    background-color: #374151; /* Darker blue on hover */
+}
+
+QPushButton:pressed {
+    /* Customize for a pressed state, possibly lighter or darker to indicate interaction */
+    background-color: #293746; /* Making up a color for pressed state for demonstration */
+}
+
+QPushButton:focus {
+    /* Qt does not support :focus directly in stylesheets. Consider using focus policy and programmatically set border on focus */
+}
+</string>
+                   </property>
+                   <property name="text">
+                    <string>T04</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="0">
+                  <widget class="QPushButton" name="button7">
+                   <property name="minimumSize">
+                    <size>
+                     <width>80</width>
+                     <height>80</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>200</width>
+                     <height>80</height>
+                    </size>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QPushButton {
+    background-color: #111827; /* Dark navy blue background */
+    color: #FFFFFF; /* White text */
+    border: 1px solid transparent; /* Transparent border */
+    border-radius: 12px; /* Rounded corners, .75rem approximated to pixels */
+    font-family: &quot;Inter var&quot;, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif; /* Font family fallbacks */
+    font-size: 18px; /* Font size, 1.125rem approximated to pixels */
+    font-weight: 600; /* Semi-bold font weight */
+    padding: 12px 19px; /* Padding, .75rem 1.2rem approximated to pixels */
+    text-align: center; /* Center text alignment - Note: This may not be directly applicable in Qt styles */
+    /* No direct equivalent for text-decoration in QPushButton */
+    /* Transition effects for hover and focus are not directly translatable to Qt stylesheet */
+}
+
+QPushButton:hover {
+    background-color: #374151; /* Darker blue on hover */
+}
+
+QPushButton:pressed {
+    /* Customize for a pressed state, possibly lighter or darker to indicate interaction */
+    background-color: #293746; /* Making up a color for pressed state for demonstration */
+}
+
+QPushButton:focus {
+    /* Qt does not support :focus directly in stylesheets. Consider using focus policy and programmatically set border on focus */
+}
+</string>
+                   </property>
+                   <property name="text">
+                    <string>T07</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="2">
+                  <widget class="QPushButton" name="button9">
+                   <property name="minimumSize">
+                    <size>
+                     <width>80</width>
+                     <height>80</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>200</width>
+                     <height>80</height>
+                    </size>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QPushButton {
+    background-color: #111827; /* Dark navy blue background */
+    color: #FFFFFF; /* White text */
+    border: 1px solid transparent; /* Transparent border */
+    border-radius: 12px; /* Rounded corners, .75rem approximated to pixels */
+    font-family: &quot;Inter var&quot;, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif; /* Font family fallbacks */
+    font-size: 18px; /* Font size, 1.125rem approximated to pixels */
+    font-weight: 600; /* Semi-bold font weight */
+    padding: 12px 19px; /* Padding, .75rem 1.2rem approximated to pixels */
+    text-align: center; /* Center text alignment - Note: This may not be directly applicable in Qt styles */
+    /* No direct equivalent for text-decoration in QPushButton */
+    /* Transition effects for hover and focus are not directly translatable to Qt stylesheet */
+}
+
+QPushButton:hover {
+    background-color: #374151; /* Darker blue on hover */
+}
+
+QPushButton:pressed {
+    /* Customize for a pressed state, possibly lighter or darker to indicate interaction */
+    background-color: #293746; /* Making up a color for pressed state for demonstration */
+}
+
+QPushButton:focus {
+    /* Qt does not support :focus directly in stylesheets. Consider using focus policy and programmatically set border on focus */
+}
+</string>
+                   </property>
+                   <property name="text">
+                    <string>T09</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="0">
+                  <widget class="QPushButton" name="button1">
+                   <property name="minimumSize">
+                    <size>
+                     <width>80</width>
+                     <height>80</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>200</width>
+                     <height>80</height>
+                    </size>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QPushButton {
+    background-color: #111827; /* Dark navy blue background */
+    color: #FFFFFF; /* White text */
+    border: 1px solid transparent; /* Transparent border */
+    border-radius: 12px; /* Rounded corners, .75rem approximated to pixels */
+    font-family: &quot;Inter var&quot;, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif; /* Font family fallbacks */
+    font-size: 18px; /* Font size, 1.125rem approximated to pixels */
+    font-weight: 600; /* Semi-bold font weight */
+    padding: 12px 19px; /* Padding, .75rem 1.2rem approximated to pixels */
+    text-align: center; /* Center text alignment - Note: This may not be directly applicable in Qt styles */
+    /* No direct equivalent for text-decoration in QPushButton */
+    /* Transition effects for hover and focus are not directly translatable to Qt stylesheet */
+}
+
+QPushButton:hover {
+    background-color: #374151; /* Darker blue on hover */
+}
+
+QPushButton:pressed {
+    /* Customize for a pressed state, possibly lighter or darker to indicate interaction */
+    background-color: #293746; /* Making up a color for pressed state for demonstration */
+}
+
+QPushButton:focus {
+    /* Qt does not support :focus directly in stylesheets. Consider using focus policy and programmatically set border on focus */
+}
+</string>
+                   </property>
+                   <property name="text">
+                    <string>T01</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="1">
+                  <widget class="QPushButton" name="button5">
+                   <property name="minimumSize">
+                    <size>
+                     <width>80</width>
+                     <height>80</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>200</width>
+                     <height>80</height>
+                    </size>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QPushButton {
+    background-color: #111827; /* Dark navy blue background */
+    color: #FFFFFF; /* White text */
+    border: 1px solid transparent; /* Transparent border */
+    border-radius: 12px; /* Rounded corners, .75rem approximated to pixels */
+    font-family: &quot;Inter var&quot;, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif; /* Font family fallbacks */
+    font-size: 18px; /* Font size, 1.125rem approximated to pixels */
+    font-weight: 600; /* Semi-bold font weight */
+    padding: 12px 19px; /* Padding, .75rem 1.2rem approximated to pixels */
+    text-align: center; /* Center text alignment - Note: This may not be directly applicable in Qt styles */
+    /* No direct equivalent for text-decoration in QPushButton */
+    /* Transition effects for hover and focus are not directly translatable to Qt stylesheet */
+}
+
+QPushButton:hover {
+    background-color: #374151; /* Darker blue on hover */
+}
+
+QPushButton:pressed {
+    /* Customize for a pressed state, possibly lighter or darker to indicate interaction */
+    background-color: #293746; /* Making up a color for pressed state for demonstration */
+}
+
+QPushButton:focus {
+    /* Qt does not support :focus directly in stylesheets. Consider using focus policy and programmatically set border on focus */
+}
+</string>
+                   </property>
+                   <property name="text">
+                    <string>T05</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="1">
+                  <widget class="QPushButton" name="button2">
+                   <property name="minimumSize">
+                    <size>
+                     <width>80</width>
+                     <height>80</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>200</width>
+                     <height>80</height>
+                    </size>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QPushButton {
+    background-color: #111827; /* Dark navy blue background */
+    color: #FFFFFF; /* White text */
+    border: 1px solid transparent; /* Transparent border */
+    border-radius: 12px; /* Rounded corners, .75rem approximated to pixels */
+    font-family: &quot;Inter var&quot;, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif; /* Font family fallbacks */
+    font-size: 18px; /* Font size, 1.125rem approximated to pixels */
+    font-weight: 600; /* Semi-bold font weight */
+    padding: 12px 19px; /* Padding, .75rem 1.2rem approximated to pixels */
+    text-align: center; /* Center text alignment - Note: This may not be directly applicable in Qt styles */
+    /* No direct equivalent for text-decoration in QPushButton */
+    /* Transition effects for hover and focus are not directly translatable to Qt stylesheet */
+}
+
+QPushButton:hover {
+    background-color: #374151; /* Darker blue on hover */
+}
+
+QPushButton:pressed {
+    /* Customize for a pressed state, possibly lighter or darker to indicate interaction */
+    background-color: #293746; /* Making up a color for pressed state for demonstration */
+}
+
+QPushButton:focus {
+    /* Qt does not support :focus directly in stylesheets. Consider using focus policy and programmatically set border on focus */
+}
+</string>
+                   </property>
+                   <property name="text">
+                    <string>T02</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="2">
+                  <widget class="QPushButton" name="button3">
+                   <property name="minimumSize">
+                    <size>
+                     <width>80</width>
+                     <height>80</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>200</width>
+                     <height>80</height>
+                    </size>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QPushButton {
+    background-color: #111827; /* Dark navy blue background */
+    color: #FFFFFF; /* White text */
+    border: 1px solid transparent; /* Transparent border */
+    border-radius: 12px; /* Rounded corners, .75rem approximated to pixels */
+    font-family: &quot;Inter var&quot;, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif; /* Font family fallbacks */
+    font-size: 18px; /* Font size, 1.125rem approximated to pixels */
+    font-weight: 600; /* Semi-bold font weight */
+    padding: 12px 19px; /* Padding, .75rem 1.2rem approximated to pixels */
+    text-align: center; /* Center text alignment - Note: This may not be directly applicable in Qt styles */
+    /* No direct equivalent for text-decoration in QPushButton */
+    /* Transition effects for hover and focus are not directly translatable to Qt stylesheet */
+}
+
+QPushButton:hover {
+    background-color: #374151; /* Darker blue on hover */
+}
+
+QPushButton:pressed {
+    /* Customize for a pressed state, possibly lighter or darker to indicate interaction */
+    background-color: #293746; /* Making up a color for pressed state for demonstration */
+}
+
+QPushButton:focus {
+    /* Qt does not support :focus directly in stylesheets. Consider using focus policy and programmatically set border on focus */
+}
+</string>
+                   </property>
+                   <property name="text">
+                    <string>T03</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="2">
+                  <widget class="QPushButton" name="button6">
+                   <property name="minimumSize">
+                    <size>
+                     <width>80</width>
+                     <height>80</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>200</width>
+                     <height>80</height>
+                    </size>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QPushButton {
+    background-color: #111827; /* Dark navy blue background */
+    color: #FFFFFF; /* White text */
+    border: 1px solid transparent; /* Transparent border */
+    border-radius: 12px; /* Rounded corners, .75rem approximated to pixels */
+    font-family: &quot;Inter var&quot;, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif; /* Font family fallbacks */
+    font-size: 18px; /* Font size, 1.125rem approximated to pixels */
+    font-weight: 600; /* Semi-bold font weight */
+    padding: 12px 19px; /* Padding, .75rem 1.2rem approximated to pixels */
+    text-align: center; /* Center text alignment - Note: This may not be directly applicable in Qt styles */
+    /* No direct equivalent for text-decoration in QPushButton */
+    /* Transition effects for hover and focus are not directly translatable to Qt stylesheet */
+}
+
+QPushButton:hover {
+    background-color: #374151; /* Darker blue on hover */
+}
+
+QPushButton:pressed {
+    /* Customize for a pressed state, possibly lighter or darker to indicate interaction */
+    background-color: #293746; /* Making up a color for pressed state for demonstration */
+}
+
+QPushButton:focus {
+    /* Qt does not support :focus directly in stylesheets. Consider using focus policy and programmatically set border on focus */
+}
+</string>
+                   </property>
+                   <property name="text">
+                    <string>T06</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="3" column="0">
+                  <widget class="QPushButton" name="button10">
+                   <property name="minimumSize">
+                    <size>
+                     <width>80</width>
+                     <height>80</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>200</width>
+                     <height>80</height>
+                    </size>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">QPushButton {
+    background-color: #111827; /* Dark navy blue background */
+    color: #FFFFFF; /* White text */
+    border: 1px solid transparent; /* Transparent border */
+    border-radius: 12px; /* Rounded corners, .75rem approximated to pixels */
+    font-family: &quot;Inter var&quot;, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif; /* Font family fallbacks */
+    font-size: 18px; /* Font size, 1.125rem approximated to pixels */
+    font-weight: 600; /* Semi-bold font weight */
+    padding: 12px 19px; /* Padding, .75rem 1.2rem approximated to pixels */
+    text-align: center; /* Center text alignment - Note: This may not be directly applicable in Qt styles */
+    /* No direct equivalent for text-decoration in QPushButton */
+    /* Transition effects for hover and focus are not directly translatable to Qt stylesheet */
+}
+
+QPushButton:hover {
+    background-color: #374151; /* Darker blue on hover */
+}
+
+QPushButton:pressed {
+    /* Customize for a pressed state, possibly lighter or darker to indicate interaction */
+    background-color: #293746; /* Making up a color for pressed state for demonstration */
+}
+
+QPushButton:focus {
+    /* Qt does not support :focus directly in stylesheets. Consider using focus policy and programmatically set border on focus */
+}
+</string>
+                   </property>
+                   <property name="text">
+                    <string>T10</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="SetOff">
+                <property name="maximumSize">
+                 <size>
+                  <width>400</width>
+                  <height>60</height>
+                 </size>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Ubuntu Condensed</family>
+                  <pointsize>-1</pointsize>
+                  <weight>75</weight>
+                  <bold>true</bold>
+                 </font>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">QPushButton {
+    border-radius: 8px; /* .5rem is approximately 8px depending on the DPI */
+    color: #FFFFFF; /* White text color */
+    font-size: 24px; /* Font size */
+    padding: 16px 28px; /* 1rem 1.75rem, assuming 16px is the base font size */
+    border: none; /* No border */
+    background: qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, stop:0 #37AEE2, stop:1 #1E96C8); /* Linear gradient background */
+}
+
+QPushButton:hover {
+    background: qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, stop:0 #1D95C9, stop:1 #17759C); /* Darker gradient for hover */
+}
+
+QPushButton:pressed {
+    /* Qt does not directly support changing the gradient for the pressed state in the stylesheet.
+       You might need to handle this in code by connecting to the pressed and released signals if you want a different effect. */
+}
+</string>
+                </property>
+                <property name="text">
+                 <string>SET OFF</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <spacer name="verticalSpacer_7">
+              <property name="orientation">
+               <enum>Qt::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>88</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>32</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
+   <widget class="QWidget" name="layoutWidget">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>2</width>
+      <height>2</height>
+     </rect>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout_12"/>
+   </widget>
+   <widget class="QWidget" name="layoutWidget">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>2</width>
+      <height>2</height>
+     </rect>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout_11"/>
+   </widget>
+   <widget class="QWidget" name="layoutWidget">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>2</width>
+      <height>2</height>
+     </rect>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout_10"/>
+   </widget>
+   <widget class="QWidget" name="layoutWidget">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>2</width>
+      <height>2</height>
+     </rect>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout_9"/>
+   </widget>
+   <widget class="QWidget" name="layoutWidget">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>2</width>
+      <height>2</height>
+     </rect>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout_8"/>
+   </widget>
+   <widget class="QWidget" name="layoutWidget">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>2</width>
+      <height>2</height>
+     </rect>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout_7"/>
+   </widget>
+   <widget class="QWidget" name="layoutWidget">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>2</width>
+      <height>2</height>
+     </rect>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout_3"/>
+   </widget>
+   <widget class="QWidget" name="layoutWidget">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>2</width>
+      <height>2</height>
+     </rect>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout_2"/>
+   </widget>
+   <widget class="QWidget" name="layoutWidget">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>2</width>
+      <height>2</height>
+     </rect>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout_6"/>
+   </widget>
+   <widget class="QWidget" name="layoutWidget">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>2</width>
+      <height>2</height>
+     </rect>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout_5"/>
+   </widget>
+   <widget class="QWidget" name="layoutWidget">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>2</width>
+      <height>2</height>
+     </rect>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout_4"/>
+   </widget>
+   <widget class="QWidget" name="layoutWidget">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>2</width>
+      <height>2</height>
+     </rect>
+    </property>
+    <layout class="QHBoxLayout" name="horizontalLayout_3"/>
+   </widget>
+   <widget class="QWidget" name="layoutWidget">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>2</width>
+      <height>2</height>
+     </rect>
+    </property>
+    <layout class="QHBoxLayout" name="horizontalLayout_2"/>
+   </widget>
+  </widget>
+ </widget>
+ <resources>
+  <include location="resources.qrc"/>
+ </resources>
+ <connections/>
+</ui>

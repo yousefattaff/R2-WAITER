@@ -1,0 +1,17 @@
+<RCC>
+  <qresource prefix="images and icons">
+    <file>icons_images/icons8-anime-emoji-100.png</file>
+    <file>icons_images/icons8-smile-100.png</file>
+    <file>icons_images/icons8-anime-emoji-100.png</file>
+    <file>icons_images/icons8-anime-emoji-100.png</file>
+    <file>icons_images/icons8-smile-100.png</file>
+    <file>icons_images/settings.png</file>
+    <file>icons_images/icons8-smile-50.png</file>
+    <file>icons_images/robot_body-fotor-bg-remover-2024032513267.png</file>
+    <file>icons_images/menu-4-32(1).png</file>
+    <file>icons_images/menu-4-32.png</file>
+    <file>icons_images/activity-feed-32(1).png</file>
+    <file>icons_images/activity-feed-32.png</file>
+    <file>icons_images/exit.png</file>
+  </qresource>
+</RCC>

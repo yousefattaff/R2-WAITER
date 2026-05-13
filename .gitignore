@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.vscode/
+uv.lock
+ros2_ws/install/
+ros2_ws/build/
+ros2_ws/log/
+assets/tts_temp.mp3
+data/
+*.log
