@@ -1,11 +1,11 @@
-# 🤖 R2-WAITER — TurtleBot3 Restaurant Waiter (Foxy Edition)
+#  R2-WAITER — TurtleBot3 Restaurant Waiter (Foxy Edition)
 
 A PyQt5 desktop application for a TurtleBot3 Waffle restaurant waiter robot.
 Features two screens: **Orders Window** (tray loading + navigation control) and **Robot Face Window** (animated emotion display).
 
 ---
 
-## ✨ Features
+##  Features
 
 - **3 Tray Slots** — Dynamically assign tables to trays (T1, T2, etc.)
 - **Grid-Based Selection** — 12 tables mapped to fixed positions for zero-lag interaction.
@@ -16,7 +16,7 @@ Features two screens: **Orders Window** (tray loading + navigation control) and 
 
 ---
 
-## 🚀 Launch Instructions (ROS 2 Foxy)
+##  Launch Instructions (ROS 2 Foxy)
 
 Follow these steps in **three separate terminals**:
 
@@ -57,7 +57,7 @@ python3 app.py
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 R2-WAITER/
