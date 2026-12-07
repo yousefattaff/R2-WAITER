@@ -5,19 +5,16 @@ from __future__ import annotations
 from PyQt5 import uic
 from PyQt5.QtCore import Qt, pyqtSignal
 from PyQt5.QtWidgets import (
-    QApplication,
-    QGridLayout,
     QLabel,
     QMainWindow,
     QPushButton,
     QSizePolicy,
     QStackedWidget,
-    QVBoxLayout,
     QWidget,
 )
 
-from config import settings
 import src.resources_rc  # noqa: F401 — Qt resources for orders.ui
+from config import settings
 
 _QMAX = (1 << 24) - 1
 
@@ -48,11 +45,13 @@ class OrdersWindow(QMainWindow):
     navigate_to_webview = pyqtSignal()
     dispatch_signal = pyqtSignal(list)
 
-    def __init__(self, face_stack):
+    def __init__(self, face_stack) -> None:
         super().__init__()
         self.face_stack = face_stack
-        self.tables: list = []
-        self._selected_table_ids: list[str] = []  # Track selected table numbers
+        self.tables: list[str] = []
+        self._selected_table_ids: list[str] = []
+        self._mission_failed = False
+        self._busy = False
         self._robot_x = 0.0
         self._robot_y = 0.0
 
@@ -71,19 +70,19 @@ class OrdersWindow(QMainWindow):
         self.navigate_to_webview.connect(lambda: None)
         self._go_to_webview()
 
-    def _go_to_webview(self):
+    def _go_to_webview(self) -> None:
         self.navigate_to_webview.emit()
 
-    def _navigate_to(self, page_name):
+    def _navigate_to(self, page_name: str) -> None:
         for i in range(self.stackedWidget.count()):
             if self.stackedWidget.widget(i).objectName() == page_name:
                 self.stackedWidget.setCurrentIndex(i)
                 return
 
-    def _wire_buttons(self):
+    def _wire_buttons(self) -> None:
         self.stackedWidget = self.findChild(QStackedWidget, "stackedWidget")
 
-        def btn(name):
+        def btn(name: str):
             return self.findChild(QPushButton, name)
 
         btn("trays_icon").clicked.connect(lambda: self._navigate_to("tray_page"))
@@ -91,75 +90,69 @@ class OrdersWindow(QMainWindow):
         btn("exit_with_icon").clicked.connect(self._go_to_webview)
         btn("SetOff").clicked.connect(self._on_set_off)
 
-    def _init_trays(self):
-        """Find tray holders and prepare labels for table assignment."""
+    def _init_trays(self) -> None:
+        """Find tray holders and prepare overlay labels for table assignment."""
         w2 = self.findChild(QWidget, "widget_2")
-        self.tray_labels = []
-        
+        self.tray_labels: list[QLabel] = []
+
         if w2 is None:
             print("DEBUG: widget_2 (robot body) not found!")
             return
 
-        for i, holder_name in enumerate(_TRAY_HOLDERS):
+        for holder_name in _TRAY_HOLDERS:
             holder = w2.findChild(QWidget, holder_name)
             if holder is not None:
-                # Remove layout to prevent interference with our overlay
                 if holder.layout():
                     while holder.layout().count():
                         item = holder.layout().takeAt(0)
-                        if item.widget(): item.widget().deleteLater()
-                    # We'll use absolute positioning for the label to ensure it's on top
-                
+                        if item.widget():
+                            item.widget().deleteLater()
+
                 label = QLabel("-", holder)
                 label.setAlignment(Qt.AlignCenter)
                 label.setAttribute(Qt.WA_TransparentForMouseEvents)
                 label.setGeometry(0, 0, holder.width(), holder.height())
                 label.show()
-                
+
                 self.tray_labels.append(label)
                 holder.raise_()
-                self._update_tray_style(label, None)
                 print(f"DEBUG: Initialized tray holder {holder_name}")
             else:
                 print(f"DEBUG: Tray holder {holder_name} not found!")
 
-    def _update_tray_style(self, label, table_id):
-        if table_id:
-            label.setText(f"T{table_id}")
-            label.setStyleSheet("""
-                QLabel {
-                    color: #FFFFFF;
-                    background-color: #00A3FF;
-                    border: 3px solid #FFFFFF;
-                    border-radius: 10px;
-                    font-weight: bold;
-                    font-size: 28px;
-                }
-            """)
-        else:
-            label.setText("")
-            label.setStyleSheet("background-color: transparent; border: none;")
+        self._update_trays_ui()
 
-    def _update_trays_ui(self):
-        """Update the labels in the robot graphic to match selection."""
+    def _update_trays_ui(self) -> None:
+        """Update tray overlay labels on the robot body diagram to match selection."""
         for i, label in enumerate(self.tray_labels):
-            tid = self._selected_table_ids[i] if i < len(self._selected_table_ids) else None
-            self._update_tray_style(label, tid)
-            # Ensure label fills the holder even if it resized
+            if i < len(self._selected_table_ids):
+                label.setText(f"T{self._selected_table_ids[i]}")
+                label.setStyleSheet(
+                    "color: #37AEE2; font-weight: bold; font-size: 24px; "
+                    "background: rgba(255,255,255,30); border-radius: 5px;"
+                )
+            else:
+                label.setText("-")
+                label.setStyleSheet(
+                    "color: #718096; font-weight: bold; font-size: 20px; background: transparent;"
+                )
             if label.parentWidget():
-                label.setGeometry(0, 0, label.parentWidget().width(), label.parentWidget().height())
+                label.setGeometry(
+                    0,
+                    0,
+                    label.parentWidget().width(),
+                    label.parentWidget().height(),
+                )
 
-    def _init_table_buttons(self):
-        """Find buttons in the existing UI layout and connect them."""
-        self.table_buttons = {}
-        # We search the whole window for buttons named 'button1', 'button2', etc.
+    def _init_table_buttons(self) -> None:
+        """Find table buttons in the layout and wire click handlers."""
+        self.table_buttons: dict[str, QPushButton] = {}
         for i in range(1, settings.tables.total_count + 1):
             btn_id = f"button{i}"
             b = self.findChild(QPushButton, btn_id)
             if not b:
                 continue
-            
-            # Fix font size -1 error
+
             font = b.font()
             font.setPointSize(16)
             b.setFont(font)
@@ -169,7 +162,7 @@ class OrdersWindow(QMainWindow):
             self.table_buttons[str(i)] = b
             self._update_button_style(b, False)
 
-    def _update_button_style(self, btn, selected):
+    def _update_button_style(self, btn: QPushButton, selected: bool) -> None:
         if selected:
             btn.setStyleSheet("""
                 QPushButton {
@@ -182,7 +175,6 @@ class OrdersWindow(QMainWindow):
                 }
             """)
         else:
-            # Respect the original UI size by not setting min/max here unless needed
             btn.setStyleSheet("""
                 QPushButton {
                     background-color: #313a46;
@@ -197,35 +189,21 @@ class OrdersWindow(QMainWindow):
                 }
             """)
 
-    def _on_table_clicked(self):
-        # Allow selection even if busy, just can't Set Off again
+    def _on_table_clicked(self) -> None:
         btn = self.sender()
         table_num = btn.property("table_num")
-        
+
         if table_num in self._selected_table_ids:
-            # Deselect
             self._selected_table_ids.remove(table_num)
             self._update_button_style(btn, False)
-        else:
-            # Select if we have room (max 3 trays)
-            if len(self._selected_table_ids) < 3:
-                self._selected_table_ids.append(table_num)
-                self._update_button_style(btn, True)
-        
+        elif len(self._selected_table_ids) < 3:
+            self._selected_table_ids.append(table_num)
+            self._update_button_style(btn, True)
+
         self._update_trays_ui()
 
-    def _update_trays_ui(self):
-        """Update the labels in the robot graphic to match selection."""
-        for i, label in enumerate(self.tray_labels):
-            if i < len(self._selected_table_ids):
-                label.setText(f"T{self._selected_table_ids[i]}")
-                label.setStyleSheet("color: #37AEE2; font-weight: bold; font-size: 24px; background: rgba(255,255,255,30); border-radius: 5px;")
-            else:
-                label.setText("-")
-                label.setStyleSheet("color: #718096; font-weight: bold; font-size: 20px; background: transparent;")
-
-    def _set_busy(self, busy: bool):
-        """Enable/Disable interactions during navigation with premium styling."""
+    def _set_busy(self, busy: bool) -> None:
+        """Enable or disable SetOff dispatch interactions during active navigation."""
         self._busy = busy
         set_off_btn = self.findChild(QPushButton, "SetOff")
         if set_off_btn:
@@ -263,29 +241,28 @@ class OrdersWindow(QMainWindow):
                     }
                 """)
 
-    def _on_set_off(self):
-        if not self._selected_table_ids:
+    def _on_set_off(self) -> None:
+        if self._busy or not self._selected_table_ids:
             return
-            
+
         self._set_busy(True)
-        # Build list of button names for navigation
+        self._mission_failed = False
         self.tables = [f"button{tid}" for tid in self._selected_table_ids]
         self.tables.append("kitchen")
-        
+
         self.dispatch_signal.emit(self.tables)
-        
-        # Clear selection on robot body after sending
+
         for tid in self._selected_table_ids:
             if tid in self.table_buttons:
                 self._update_button_style(self.table_buttons[tid], False)
-        
+
         self._selected_table_ids = []
         self._update_trays_ui()
-        
+
         self.navigate_to_webview.emit()
         self._set_status("Navigating...")
 
-    def handle_robot_status(self, status: str):
+    def handle_robot_status(self, status: str) -> None:
         parts = status.split(":")
         event = parts[0]
         target = parts[1] if len(parts) > 1 else ""
@@ -294,22 +271,26 @@ class OrdersWindow(QMainWindow):
             self._set_status(f"Arrived: {target}")
         elif event == "navigating":
             dist = parts[2].replace("dist=", "") if len(parts) > 2 else "?"
-            self._set_status(f"→ {target} ({dist}m)")
+            self._set_status(f"-> {target} ({dist}m)")
         elif event == "returning":
             self._set_status("Returning to kitchen...")
-        elif event in ["done", "failed", "stuck"]:
-            self._set_busy(False)
-            if event == "done":
-                self._set_status("All orders complete!")
-            elif event == "failed":
+        elif event in ("failed", "stuck"):
+            self._mission_failed = True
+            if event == "failed":
                 self._set_status(f"Failed: {target}")
-            elif event == "stuck":
+            else:
                 self._set_status("Stuck — recovering...")
+        elif event == "done":
+            self._set_busy(False)
+            if self._mission_failed:
+                self._set_status("Mission finished with errors")
+            else:
+                self._set_status("All orders complete!")
 
-    def update_robot_position(self, x: float, y: float):
+    def update_robot_position(self, x: float, y: float) -> None:
         self._robot_x = x
         self._robot_y = y
 
-    def _set_status(self, text: str):
+    def _set_status(self, text: str) -> None:
         if self._status_label:
             self._status_label.setText(text)

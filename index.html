@@ -147,6 +147,7 @@ svg.sparks{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:non
 })();
 const face=document.getElementById('face'),mouth=document.getElementById('mouth'),leftEye=document.getElementById('leftEye'),rightEye=document.getElementById('rightEye'),zzz=document.getElementById('zzz'),earL=document.getElementById('earL'),earR=document.getElementById('earR'),tearL=document.getElementById('tearL'),tearR=document.getElementById('tearR'),sparks=document.getElementById('sparks');
 let current='idle';
+let resetTimer=null;
 
 function clearAll(){
   [leftEye,rightEye].forEach(e=>{e.className='robot-eye';e.style.animation='';});
@@ -240,8 +241,9 @@ window.setExpression = function(name){
       mouth.classList.add('look-right');face.classList.add('look-right');
       break;
   }
+  if(resetTimer){clearTimeout(resetTimer);resetTimer=null;}
   if(!['sleep','look-left','look-right','idle'].includes(name)){
-    setTimeout(()=>window.setExpression('idle'),2500);
+    resetTimer=setTimeout(()=>{resetTimer=null;window.setExpression('idle');},2500);
   }
 };
 
@@ -271,11 +273,12 @@ document.addEventListener('DOMContentLoaded',()=>{
     let dir=null;
     cmdVel.subscribe(msg=>{
       const az=(msg&&msg.angular&&typeof msg.angular.z==='number')?msg.angular.z:0;
-      if(az>0.1){dir='left';window.setExpression('look-left');}
-      else if(az<-0.1){dir='right';window.setExpression('look-right');}
-      else{dir=null;window.setExpression('idle');}
+      const nextDir=az>0.1?'left':az<-0.1?'right':null;
+      if(nextDir!==dir){
+        dir=nextDir;
+        window.setExpression(dir?'look-'+dir:'idle');
+      }
     });
-    setInterval(()=>{if(dir)window.setExpression('look-'+dir);},100);
   }catch(e){}
 });
 </script>

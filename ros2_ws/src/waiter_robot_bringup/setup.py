@@ -1,6 +1,7 @@
-from setuptools import setup
 import os
 from glob import glob
+
+from setuptools import setup
 
 setup(
     name="waiter_robot_bringup",
@@ -10,12 +11,9 @@ setup(
     data_files=[
         ("share/ament_index/resource_index/packages", ["resource/waiter_robot_bringup"]),
         ("share/waiter_robot_bringup", ["package.xml"]),
-        (os.path.join("share", "waiter_robot_bringup", "launch"),
-         glob("launch/*.launch.py")),
-        (os.path.join("share", "waiter_robot_bringup", "config"),
-         glob("config/*")),
-        (os.path.join("share", "waiter_robot_bringup", "worlds"),
-         glob("worlds/*")),
+        (os.path.join("share", "waiter_robot_bringup", "launch"), glob("launch/*.launch.py")),
+        (os.path.join("share", "waiter_robot_bringup", "config"), glob("config/*")),
+        (os.path.join("share", "waiter_robot_bringup", "worlds"), glob("worlds/*")),
     ],
     entry_points={"console_scripts": []},
 )

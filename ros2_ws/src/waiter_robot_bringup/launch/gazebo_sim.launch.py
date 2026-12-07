@@ -57,15 +57,11 @@ def generate_launch_description():
     use_sim_time = LaunchConfiguration("use_sim_time", default="true")
 
     gazebo_server = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(
-            os.path.join(pkg_gazebo_ros, "launch", "gzserver.launch.py")
-        ),
+        PythonLaunchDescriptionSource(os.path.join(pkg_gazebo_ros, "launch", "gzserver.launch.py")),
         launch_arguments={"world": restaurant_world}.items(),
     )
     gazebo_client = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(
-            os.path.join(pkg_gazebo_ros, "launch", "gzclient.launch.py")
-        ),
+        PythonLaunchDescriptionSource(os.path.join(pkg_gazebo_ros, "launch", "gzclient.launch.py")),
     )
     robot_state_publisher = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
@@ -74,12 +70,14 @@ def generate_launch_description():
         launch_arguments={"use_sim_time": use_sim_time}.items(),
     )
 
-    return LaunchDescription([
-        DeclareLaunchArgument("use_sim_time", default_value="true"),
-        SetEnvironmentVariable("LD_LIBRARY_PATH", _ros2_safe_ld_library_path()),
-        SetEnvironmentVariable("GAZEBO_MODEL_PATH", _gazebo_model_path(tb3_gazebo_dir)),
-        SetEnvironmentVariable("TURTLEBOT3_MODEL", "waffle"),
-        gazebo_server,
-        gazebo_client,
-        robot_state_publisher,
-    ])
+    return LaunchDescription(
+        [
+            DeclareLaunchArgument("use_sim_time", default_value="true"),
+            SetEnvironmentVariable("LD_LIBRARY_PATH", _ros2_safe_ld_library_path()),
+            SetEnvironmentVariable("GAZEBO_MODEL_PATH", _gazebo_model_path(tb3_gazebo_dir)),
+            SetEnvironmentVariable("TURTLEBOT3_MODEL", "waffle"),
+            gazebo_server,
+            gazebo_client,
+            robot_state_publisher,
+        ]
+    )

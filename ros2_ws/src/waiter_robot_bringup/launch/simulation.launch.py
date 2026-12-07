@@ -13,11 +13,13 @@ Run:
 """
 
 import os
+
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import (
     DeclareLaunchArgument,
-    IncludeLaunchDescription, SetEnvironmentVariable,
+    IncludeLaunchDescription,
+    SetEnvironmentVariable,
 )
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
@@ -59,21 +61,21 @@ def _gazebo_model_path(tb3_gazebo_dir):
 def generate_launch_description():
 
     # ── Directories ───────────────────────────────────────────────────────────
-    tb3_gazebo_dir   = get_package_share_directory("turtlebot3_gazebo")
-    pkg_gazebo_ros   = get_package_share_directory("gazebo_ros")
+    tb3_gazebo_dir = get_package_share_directory("turtlebot3_gazebo")
+    pkg_gazebo_ros = get_package_share_directory("gazebo_ros")
     nav2_bringup_dir = get_package_share_directory("nav2_bringup")
-    bringup_dir      = get_package_share_directory("waiter_robot_bringup")
+    bringup_dir = get_package_share_directory("waiter_robot_bringup")
     restaurant_world = os.path.join(bringup_dir, "worlds", "restaurant.world")
 
     # ── Launch args ───────────────────────────────────────────────────────────
-    use_sim_time  = LaunchConfiguration("use_sim_time",  default="true")
-    use_rviz      = LaunchConfiguration("use_rviz",      default="true")
-    slam          = LaunchConfiguration("slam",          default="false")
+    use_sim_time = LaunchConfiguration("use_sim_time", default="true")
+    use_rviz = LaunchConfiguration("use_rviz", default="true")
+    slam = LaunchConfiguration("slam", default="false")
     map_yaml_file = LaunchConfiguration(
         "map",
         default=os.path.join(bringup_dir, "config", "restaurant_map.yaml"),
     )
-    nav2_params   = LaunchConfiguration(
+    nav2_params = LaunchConfiguration(
         "params_file",
         default=os.path.join(bringup_dir, "config", "nav2_params.yaml"),
     )
@@ -81,15 +83,11 @@ def generate_launch_description():
     # ── Gazebo: load our world directly. turtlebot3_world.launch.py on Foxy
     #    ignores a passed "world" arg and always loads turtlebot3_worlds/*.model.
     gazebo_server = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(
-            os.path.join(pkg_gazebo_ros, "launch", "gzserver.launch.py")
-        ),
+        PythonLaunchDescriptionSource(os.path.join(pkg_gazebo_ros, "launch", "gzserver.launch.py")),
         launch_arguments={"world": restaurant_world}.items(),
     )
     gazebo_client = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(
-            os.path.join(pkg_gazebo_ros, "launch", "gzclient.launch.py")
-        ),
+        PythonLaunchDescriptionSource(os.path.join(pkg_gazebo_ros, "launch", "gzclient.launch.py")),
     )
 
     # ── Robot state publisher ─────────────────────────────────────────────────
@@ -106,10 +104,10 @@ def generate_launch_description():
             os.path.join(nav2_bringup_dir, "launch", "bringup_launch.py")
         ),
         launch_arguments={
-            "use_sim_time":  use_sim_time,
-            "map":           map_yaml_file,
-            "params_file":   nav2_params,
-            "slam":          slam,
+            "use_sim_time": use_sim_time,
+            "map": map_yaml_file,
+            "params_file": nav2_params,
+            "slam": slam,
         }.items(),
     )
 
@@ -132,21 +130,23 @@ def generate_launch_description():
         parameters=[{"use_sim_time": use_sim_time}],
     )
 
-    return LaunchDescription([
-        DeclareLaunchArgument("use_sim_time", default_value="true"),
-        DeclareLaunchArgument("use_rviz",     default_value="true"),
-        DeclareLaunchArgument(
-            "slam",
-            default_value="false",
-            description="Run slam_toolbox to build a map instead of loading restaurant_map.yaml",
-        ),
-        SetEnvironmentVariable("LD_LIBRARY_PATH", _ros2_safe_ld_library_path()),
-        SetEnvironmentVariable("GAZEBO_MODEL_PATH", _gazebo_model_path(tb3_gazebo_dir)),
-        SetEnvironmentVariable("TURTLEBOT3_MODEL", "waffle"),
-        gazebo_server,
-        gazebo_client,
-        robot_state_publisher,
-        nav2,
-        table_navigator,
-        rviz,
-    ])
+    return LaunchDescription(
+        [
+            DeclareLaunchArgument("use_sim_time", default_value="true"),
+            DeclareLaunchArgument("use_rviz", default_value="true"),
+            DeclareLaunchArgument(
+                "slam",
+                default_value="false",
+                description="Run slam_toolbox to build a map instead of loading restaurant_map.yaml",
+            ),
+            SetEnvironmentVariable("LD_LIBRARY_PATH", _ros2_safe_ld_library_path()),
+            SetEnvironmentVariable("GAZEBO_MODEL_PATH", _gazebo_model_path(tb3_gazebo_dir)),
+            SetEnvironmentVariable("TURTLEBOT3_MODEL", "waffle"),
+            gazebo_server,
+            gazebo_client,
+            robot_state_publisher,
+            nav2,
+            table_navigator,
+            rviz,
+        ]
+    )

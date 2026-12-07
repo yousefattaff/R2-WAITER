@@ -15,13 +15,14 @@ CONFIG_JSON = ROOT / "config.json"
 class AppSettings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="ROBOT_APP_")
     name: str = "Waiter Robot"
-    version: str = "2.0.0"
+    version: str = "2.1.0"
     language: str = "ar"
     full_screen: bool = True
 
 
 class PathSettings(BaseSettings):
     ui_file: Path = ROOT / "orders.ui"
+    locations_file: Path = ROOT / "locations.json"
 
 
 class TableSettings(BaseSettings):
@@ -29,13 +30,14 @@ class TableSettings(BaseSettings):
 
 
 class TurtleLinkSettings(BaseSettings):
-    """Face page ↔ TurtleBot via rosbridge (see ``index.html``)."""
+    """Face page <-> TurtleBot via rosbridge and desktop Nav2 bridge."""
 
     model_config = SettingsConfigDict(extra="ignore")
     rosbridge_url: str = "ws://localhost:9090"
     cmd_vel_topic: str = "/cmd_vel"
     cmd_vel_message_type: str = "geometry_msgs/msg/Twist"
     nav_action: str = "/navigate_to_pose"
+    optimize_route: bool = True
 
 
 class Settings(BaseSettings):
@@ -51,7 +53,7 @@ class Settings(BaseSettings):
     turtle: TurtleLinkSettings = Field(default_factory=TurtleLinkSettings)
 
     @classmethod
-    def from_json(cls, json_path: Path = CONFIG_JSON) -> "Settings":
+    def from_json(cls, json_path: Path = CONFIG_JSON) -> Settings:
         if json_path.exists():
             raw = json.loads(json_path.read_text(encoding="utf-8"))
             return cls(**raw)
