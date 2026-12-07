@@ -7,15 +7,39 @@ only-include = ["app.py", "config.py", "src"]
 
 [project]
 name = "waiter-robot"
-version = "2.0.0"
-description = "PyQt5 TurtleBot waiter UI"
-requires-python = ">=3.8"
+version = "2.1.0"
+description = "Autonomous TurtleBot3 restaurant waiter: ROS 2 Foxy Nav2 navigator, TSP route optimizer, PyQt5 controller, and animated face UI"
+requires-python = ">=3.10"
 dependencies = [
-    "PyQt5>=5.15",
-    "PyQtWebEngine>=5.15",
     "pydantic>=2.0",
     "pydantic-settings>=2.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+ui = [
+    "PyQt5>=5.15",
+    "PyQtWebEngine>=5.15",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.11.0",
 ]
 
 [project.scripts]
 waiter-robot = "app:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "ros2_ws/src/waiter_robot_navigation"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+exclude = ["src/resources_rc.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
