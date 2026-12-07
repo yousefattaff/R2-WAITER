@@ -39,6 +39,15 @@ def _ros2_safe_ld_library_path():
     return ":".join(kept)
 
 
+def _gazebo_model_path(tb3_gazebo_dir):
+    """Make model://turtlebot3_waffle resolvable inside restaurant.world."""
+    tb3_models = os.path.join(tb3_gazebo_dir, "models")
+    parts = [p for p in os.environ.get("GAZEBO_MODEL_PATH", "").split(":") if p]
+    if tb3_models not in parts:
+        parts.append(tb3_models)
+    return ":".join(parts)
+
+
 def generate_launch_description():
     tb3_gazebo_dir = get_package_share_directory("turtlebot3_gazebo")
     pkg_gazebo_ros = get_package_share_directory("gazebo_ros")
@@ -68,6 +77,7 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument("use_sim_time", default_value="true"),
         SetEnvironmentVariable("LD_LIBRARY_PATH", _ros2_safe_ld_library_path()),
+        SetEnvironmentVariable("GAZEBO_MODEL_PATH", _gazebo_model_path(tb3_gazebo_dir)),
         SetEnvironmentVariable("TURTLEBOT3_MODEL", "waffle"),
         gazebo_server,
         gazebo_client,

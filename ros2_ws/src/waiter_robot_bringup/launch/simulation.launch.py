@@ -2,11 +2,10 @@
 ros2_ws/src/waiter_robot_bringup/launch/simulation.launch.py
 =============================================================
 Full simulation launch:
-  1. Gazebo with restaurant world
-  2. TurtleBot3 Waffle spawned at origin
-  3. Nav2 stack (AMCL + planner + controller)
-  4. Table navigator node
-  5. RViz2 for monitoring
+  1. Gazebo with restaurant world (TurtleBot3 Waffle embedded in the world)
+  2. Nav2 stack (AMCL + planner + controller)
+  3. Table navigator node
+  4. RViz2 for monitoring
 
 Run:
   export TURTLEBOT3_MODEL=waffle
@@ -48,6 +47,15 @@ def _ros2_safe_ld_library_path():
     return ":".join(kept)
 
 
+def _gazebo_model_path(tb3_gazebo_dir):
+    """Make model://turtlebot3_waffle resolvable inside restaurant.world."""
+    tb3_models = os.path.join(tb3_gazebo_dir, "models")
+    parts = [p for p in os.environ.get("GAZEBO_MODEL_PATH", "").split(":") if p]
+    if tb3_models not in parts:
+        parts.append(tb3_models)
+    return ":".join(parts)
+
+
 def generate_launch_description():
 
     # ── Directories ───────────────────────────────────────────────────────────
@@ -60,6 +68,7 @@ def generate_launch_description():
     # ── Launch args ───────────────────────────────────────────────────────────
     use_sim_time  = LaunchConfiguration("use_sim_time",  default="true")
     use_rviz      = LaunchConfiguration("use_rviz",      default="true")
+    slam          = LaunchConfiguration("slam",          default="false")
     map_yaml_file = LaunchConfiguration(
         "map",
         default=os.path.join(bringup_dir, "config", "restaurant_map.yaml"),
@@ -100,6 +109,7 @@ def generate_launch_description():
             "use_sim_time":  use_sim_time,
             "map":           map_yaml_file,
             "params_file":   nav2_params,
+            "slam":          slam,
         }.items(),
     )
 
@@ -125,7 +135,13 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument("use_sim_time", default_value="true"),
         DeclareLaunchArgument("use_rviz",     default_value="true"),
+        DeclareLaunchArgument(
+            "slam",
+            default_value="false",
+            description="Run slam_toolbox to build a map instead of loading restaurant_map.yaml",
+        ),
         SetEnvironmentVariable("LD_LIBRARY_PATH", _ros2_safe_ld_library_path()),
+        SetEnvironmentVariable("GAZEBO_MODEL_PATH", _gazebo_model_path(tb3_gazebo_dir)),
         SetEnvironmentVariable("TURTLEBOT3_MODEL", "waffle"),
         gazebo_server,
         gazebo_client,
