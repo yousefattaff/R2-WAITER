@@ -1,5 +1,5 @@
 {
-  "_comment": "Navigation waypoints. Edit here — no code changes needed. Reload live with nav.reload_waypoints().",
+  "_comment": "Navigation waypoints. Edit here — no code changes needed. The desktop app reloads this file on every dispatch; restart the ROS table navigator to reload it there.",
   "_format": "coordinates: [pos_x, pos_y, orient_x, orient_y, orient_z, orient_w]",
   "locations": {
     "button1": { "label": "Table 1",  "coordinates": [ 1.6308843726228186, -0.5502972617115334, 0.0, 0.0, -0.636498978661,  0.771277544184  ] },
